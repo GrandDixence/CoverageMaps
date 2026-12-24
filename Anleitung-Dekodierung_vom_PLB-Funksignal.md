@@ -292,8 +292,33 @@ Aufzeichnen mit dem Knopf ``Record`` starten und die Aufzeichnung mit dem Knopf 
   
 Das mit Maia-SDR aufgezeichnete Funksignal im Dateiformat SigMF auf dem PC speichern.  
   
-Mit dec406 auf dem PC die im Dateiformat SigMF vorliegende IQ-Aufzeichnung vom PLB-Funksignal dekodieren.
+### Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmen
+Leider ist die Frequenzstabilität vom PlutoSDR sehr schlecht (25 ppm). Deshalb muss immer händisch die Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmt werden:  
+  
+Direkt nach dem Speichern vom aufgezeichneten Funksignal in das Modul IQEngine vom Maia-SDR wechseln. Dort die Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmen und notieren.   
+  
+Die Differenz zwischen der Mittenfrequenz vom PLB-Signal und dem PlutoSDR muss dec406 als Parameter "-f" übergeben werden:    
 
+```    
+Mittenfrequenz PLB-Funksignal:	  406037 kHz  
+Mittenfrequenz PlutoSDR: 		- 406050 kHz  
+----------------------------------------------------  
+dec406-Parameter "-f":              - 13 kHz  
+                               ===============
+
+Vorzeichen beachten!
+```  
+  
+Damit das Maia-SDR interne Modul IQEngine auch ohne Internetanschluss funktioniert, muss vorgängig im Webbrowser Firefox ESR die interne Webseite ``about:config`` aufgerufen werden und der Konfigurationsparameter:  
+  
+```
+network.manage-offline-status
+```
+	  
+auf ``false`` gesetzt werden.  
+     
+Auf zum Finale: Mit dec406 die im Dateiformat SigMF vorliegende IQ-Aufzeichnung vom PLB-Funksignal dekodieren.  
+  
 ## dec406
 Dec406 ermöglicht die Dekodierung vom PLB-Funksignal aus den IQ-Aufzeichnungen. Dec406 unterstützt die Dekodierung vom Funksignal von PLB's der ersten und zweiten Generation.  
   
