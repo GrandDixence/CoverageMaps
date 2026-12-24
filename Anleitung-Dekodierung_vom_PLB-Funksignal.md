@@ -293,15 +293,41 @@ Aufzeichnen mit dem Knopf ``Record`` starten und die Aufzeichnung mit dem Knopf 
 Das mit Maia-SDR aufgezeichnete Funksignal im Dateiformat SigMF auf dem PC speichern.  
   
 ### Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmen
-Leider ist die Frequenzstabilität vom PlutoSDR sehr schlecht (25 ppm). Deshalb muss immer händisch die Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmt werden:  
+Die Anforderungen an die Frequenzstabilität vom PLB sind hoch. Das Funksignal vom McMurdo FastFind 220 auf der Frequenz 406.037 MHz darf eine maximale Frequenzabweichung von ±1.0 kHz aufweisen.  
   
-Direkt nach dem Speichern vom aufgezeichneten Funksignal in das Modul IQEngine vom Maia-SDR wechseln. Dort die Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmen und notieren.   
+Leider ist die Frequenzstabilität vom PlutoSDR sehr schlecht (±25 ppm). Eine Frequenzstabilität von ±25 ppm kann bei einer Mittenfrequenz von 406.050 MHz eine maximale Frequenzabweichung von ±10.15 kHz verursachen. 
   
-Die Differenz zwischen der Mittenfrequenz vom PLB-Signal und dem PlutoSDR muss dec406 als Parameter "-f" übergeben werden:    
-
+Deshalb muss immer händisch die Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmt werden:  
+  
+Direkt nach dem Speichern vom aufgezeichneten Funksignal in das Modul IQEngine vom Maia-SDR wechseln. Dort die Mittenfrequenz vom aufgezeichneten PLB-Funksignal bestimmen und notieren.    
+  
+IQEngine kann auch über die Webseite:  
+  
+<https://www.iqengine.org/>  
+  
+gestartet werden. Hier wird das Vorgehen beschrieben, wenn diese Webseite für den Start von IQEngine verwendet wird.   
+  
+Über "Local File Pair" die beiden SIGMF-Dateien der Aufzeichnungen vom PLB-Funksignal laden. Wichtig: Im "Datei hochladen"-Dialogfenster beide SIGMF-Dateien (``*.sigmf-data`` und ``*sigmf-meta``) markieren und den "Öffnen"-Knopf betätigen.  
+  
+Alternativ findet man "Local File Pair" auch über:  
+  
+About > Start Browsing  
+  
+In der Aufzeichnung vom PLB-Funksignal zur Darstellung ``Spectrogram`` wechseln.  
+  
+In der Frequenzachse die Darstellung der Frequenz einschalten:  
+  
+``Display RF Freq`` auf ``Ein`` stellen.  
+  
+Auf der Zeitachse zum Startphase des Testsignals wechseln.  
+  
+Danach zur Darstellung ``Frequency`` wechseln. Die Spitze der Mittenfrequenz vom PLB-Funksignal stark vergrössern und die Differenz zwischen Mittenfrequenz vom PLB-Funksignal und der Mittenfrequenz vom PLB notieren.  
+  
+Die Differenz zwischen der Mittenfrequenz vom PLB-Signal und dem PlutoSDR muss dec406 als Parameter ``-f`` übergeben werden:    
+  
 ```    
-Mittenfrequenz PLB-Funksignal:	  406037 kHz  
-Mittenfrequenz PlutoSDR: 		- 406050 kHz  
+Mittenfrequenz PLB-Funksignal:    406037 kHz  
+Mittenfrequenz PlutoSDR:        - 406050 kHz  
 ----------------------------------------------------  
 dec406-Parameter "-f":              - 13 kHz  
                                ===============
